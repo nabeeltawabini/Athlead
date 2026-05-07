@@ -1,0 +1,100 @@
+[
+  {
+    "Muscle Group": "Chest (Pec Major)",
+    "Movement Function (Planes)": "Shoulder Flexion (Clavicular Head / Upper)",
+    "Top Exercise 1": "Incline Smith Machine Press (High stability, max force production)",
+    "Top Exercise 2": "Low to High Cable Fly (Matches diagonal fiber path, constant tension)",
+    "Top Exercise 3": "Incline Dumbbell Press (Great stretch-mediated hypertrophy)"
+  },
+  {
+    "Muscle Group": "Chest (Pec Major)",
+    "Movement Function (Planes)": "Horizontal Adduction (Sternocostal Head / Mid-Low)",
+    "Top Exercise 1": "Machine Pec Fly (Isolates chest purely across full ROM)",
+    "Top Exercise 2": "Flat Dumbbell Press (Deep stretch and aligns with mid-fibers)",
+    "Top Exercise 3": "Flat Barbell Bench Press (Max absolute mechanical tension)"
+  },
+  {
+    "Muscle Group": "Back (Lats)",
+    "Movement Function (Planes)": "Frontal Plane: Shoulder Adduction (Lat Bias)",
+    "Top Exercise 1": "Wide Grip Lat Pulldown (Drives pure shoulder adduction, hits iliac fibers)",
+    "Top Exercise 2": "Neutral Grip Pull-Ups (Safe plane of motion, high load)",
+    "Top Exercise 3": "Single-Arm Cable Iliac Pull (Maximal stretch and pure frontal plane isolation)"
+  },
+  {
+    "Muscle Group": "Back (Lats)",
+    "Movement Function (Planes)": "Sagittal Plane: Shoulder Extension (Lat Bias)",
+    "Top Exercise 1": "Low Cable Row - Elbows Tucked (Maximizes extension without upper back taking over)",
+    "Top Exercise 2": "Single-Arm DB Row - Pull to Hip (Aligns resistance with lat extension path)",
+    "Top Exercise 3": "Chest-Supported Neutral Grip Row (Isolates sagittal lat pull, no lower back fatigue)"
+  },
+  {
+    "Muscle Group": "Back (Upper Back)",
+    "Movement Function (Planes)": "Transverse Plane: Scapular Retraction + Transverse Extension",
+    "Top Exercise 1": "T-Bar Row - Wide Grip (Heavy loaded transverse extension for mid/upper traps)",
+    "Top Exercise 2": "Chest-Supported DB Row - Elbows Flared (Isolates rhomboids and rear delts)",
+    "Top Exercise 3": "Pendlay Row (Explosive power from floor, heavy upper back loading)"
+  },
+  {
+    "Muscle Group": "Shoulders (Deltoids)",
+    "Movement Function (Planes)": "Shoulder Flexion (Anterior)",
+    "Top Exercise 1": "Cable Front Raise (Constant tension, aligns with fibers)",
+    "Top Exercise 2": "Seated DB Shoulder Press (Core compound builder)",
+    "Top Exercise 3": "Landmine Press (Joint-friendly diagonal path)"
+  },
+  {
+    "Muscle Group": "Shoulders (Deltoids)",
+    "Movement Function (Planes)": "Shoulder Abduction (Medial)",
+    "Top Exercise 1": "Cable Lateral Raise (Maintains tension at bottom stretch)",
+    "Top Exercise 2": "Machine Lateral Raise (Fixed path for volume/failure training)",
+    "Top Exercise 3": "Dumbbell Lateral Raise (Classic, effective with slight forward lean)"
+  },
+  {
+    "Muscle Group": "Shoulders (Deltoids)",
+    "Movement Function (Planes)": "Shoulder Horizontal Abduction / Extension (Posterior)",
+    "Top Exercise 1": "Face Pull (Rear delt thickness + shoulder health)",
+    "Top Exercise 2": "Rear Delt Fly / Pec Deck Reverse (Isolates extension pattern)",
+    "Top Exercise 3": "Incline Prone DB Raise (Gravity aligns with fiber direction)"
+  },
+  {
+    "Muscle Group": "Legs",
+    "Movement Function (Planes)": "Knee Extension (Quads)",
+    "Top Exercise 1": "Leg Extension Machine (Pure isolation without hip contribution)",
+    "Top Exercise 2": "Hack Squat (High knee flexion, quad dominant)",
+    "Top Exercise 3": "Bulgarian Split Squat (Unilateral loading, deep stretch)"
+  },
+  {
+    "Muscle Group": "Legs",
+    "Movement Function (Planes)": "Knee Flexion (Hamstrings)",
+    "Top Exercise 1": "Lying Leg Curl (Maximizes peak contraction)",
+    "Top Exercise 2": "Nordic Hamstring Curl (Superior eccentric growth/injury prevention)",
+    "Top Exercise 3": "Seated Leg Curl (Lengthened state at hip, superior stretch)"
+  },
+  {
+    "Muscle Group": "Legs",
+    "Movement Function (Planes)": "Hip Extension (Glutes)",
+    "Top Exercise 1": "Barbell Hip Thrust (Peak contraction at short position)",
+    "Top Exercise 2": "Romanian Deadlift / RDL (Max loading in stretched position)",
+    "Top Exercise 3": "Cable Pull-Through (Teaches hip hinge with constant tension)"
+  },
+  {
+    "Muscle Group": "Legs",
+    "Movement Function (Planes)": "Plantarflexion (Calves)",
+    "Top Exercise 1": "Standing Calf Raise (Targets Gastrocnemius)",
+    "Top Exercise 2": "Seated Calf Raise (Isolates Soleus, high reps)",
+    "Top Exercise 3": "Single-Leg Calf Raise (Double bodyweight load, progressive)"
+  },
+  {
+    "Muscle Group": "Core",
+    "Movement Function (Planes)": "Spinal Flexion (Rectus Abdominis)",
+    "Top Exercise 1": "Cable Crunch (Progressive overload via weighted resistance)",
+    "Top Exercise 2": "Decline Crunch (Increased ROM vs flat ground)",
+    "Top Exercise 3": "Hanging Knee Raise (Focuses on posterior pelvic tilt)"
+  },
+  {
+    "Muscle Group": "Core",
+    "Movement Function (Planes)": "Anti-Extension (Deep Core Stability)",
+    "Top Exercise 1": "Ab Wheel Rollout (Extreme demand for stability)",
+    "Top Exercise 2": "RKC Plank (Maximum isometric tension/activation)",
+    "Top Exercise 3": "Dead Bug (Coordination and safe core function)"
+  }
+]
