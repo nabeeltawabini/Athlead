@@ -13,7 +13,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
@@ -78,6 +78,80 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   min-height: 100vh;
+}
+
+/* Arabic mode */
+body.lang-ar {
+  font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  line-height: 1.75;
+}
+body.lang-ar h1, body.lang-ar h2, body.lang-ar h3, body.lang-ar h4, body.lang-ar h5 {
+  font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+/* Keep monospace and technical text in original fonts */
+body.lang-ar .mono,
+body.lang-ar [class*="mono"],
+body.lang-ar code {
+  font-family: 'JetBrains Mono', monospace;
+}
+/* Force LTR on technical/numeric elements */
+body.lang-ar [data-keep-ltr],
+body.lang-ar .stat-num,
+body.lang-ar .diet-target,
+body.lang-ar .diet-formula,
+body.lang-ar .plan-acronym,
+body.lang-ar .exercise-name,
+body.lang-ar .exercise-rationale,
+body.lang-ar .exercise-rank,
+body.lang-ar .anatomy-info h4,
+body.lang-ar .anatomy-tags span,
+body.lang-ar .slider-value,
+body.lang-ar .carbs-auto .value,
+body.lang-ar .macro-summary-item .value,
+body.lang-ar .tdee-display .value,
+body.lang-ar .share-card,
+body.lang-ar .share-card *,
+body.lang-ar .input,
+body.lang-ar .footer-bottom,
+body.lang-ar .hero-badge,
+body.lang-ar .stat-label,
+body.lang-ar .eyebrow,
+body.lang-ar .plan-tag,
+body.lang-ar .featured-badge,
+body.lang-ar .field label,
+body.lang-ar .anatomy-info .label,
+body.lang-ar .logo-text-faint {
+  direction: ltr;
+  unicode-bidi: embed;
+  font-family: 'JetBrains Mono', 'Inter', monospace;
+}
+body.lang-ar .logo {
+  font-family: 'Inter', sans-serif;
+  direction: ltr;
+}
+
+/* RTL adjustments */
+body.lang-ar { direction: rtl; }
+body.lang-ar .nav-cta svg,
+body.lang-ar .btn svg { transform: scaleX(-1); }
+body.lang-ar .btn svg.no-flip,
+body.lang-ar .nav-cta svg.no-flip { transform: none; }
+
+body.lang-ar .plans-notice { flex-direction: row-reverse; }
+body.lang-ar .anatomy-panel { direction: rtl; }
+body.lang-ar .thermodynamics-note { flex-direction: row-reverse; text-align: right; }
+
+/* Fix card actions in arabic */
+body.lang-ar .card-actions { justify-content: flex-start; }
+
+/* Toast direction */
+body.lang-ar .toast { flex-direction: row-reverse; }
+
+@media (max-width: 600px) {
+  body.lang-ar .toast-container { right: 16px; left: 16px; }
 }
 
 /* Background visuals */
@@ -237,10 +311,15 @@ header.scrolled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px clamp(20px, 4vw, 32px);
+  padding: 16px clamp(16px, 4vw, 32px);
   max-width: 1280px;
   margin: 0 auto;
-  gap: 16px;
+  gap: 10px;
+}
+.nav > .lang-toggle { margin-left: auto; }
+body.lang-ar .nav > .lang-toggle { margin-left: 0; margin-right: auto; }
+@media (max-width: 900px) {
+  .nav > .lang-toggle { margin-left: auto; }
 }
 
 .logo {
@@ -467,8 +546,10 @@ header.scrolled {
   background-clip: text;
   color: transparent;
   animation: shimmer 6s ease-in-out infinite;
-  font-style: italic;
-  font-weight: 800;
+  font-weight: 900;
+  display: inline-block;
+  padding: 0 0.06em;
+  margin: 0 -0.06em;
 }
 @keyframes shimmer {
   0%, 100% { background-position: 0% 50%; }
@@ -1643,11 +1724,11 @@ header.scrolled {
 
 .share-card {
   background:
-    radial-gradient(circle at 30% 20%, rgba(200,16,46,0.4) 0%, transparent 50%),
-    radial-gradient(circle at 70% 90%, rgba(155,17,30,0.3) 0%, transparent 50%),
-    linear-gradient(140deg, #0a0a0c 0%, #1a0508 100%);
+    radial-gradient(circle at 25% 15%, rgba(200,16,46,0.45) 0%, transparent 45%),
+    radial-gradient(circle at 75% 85%, rgba(155,17,30,0.35) 0%, transparent 45%),
+    linear-gradient(160deg, #0c0c0f 0%, #1f0609 50%, #0c0c0f 100%);
   border-radius: var(--r-xl);
-  padding: 36px 32px;
+  padding: 40px 32px;
   aspect-ratio: 9 / 16;
   width: 100%;
   max-width: 360px;
@@ -1662,6 +1743,29 @@ header.scrolled {
     0 0 80px rgba(200,16,46,0.2),
     inset 0 1px 0 rgba(255,255,255,0.05);
   transition: transform var(--t-slow);
+}
+.share-card-divider {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+}
+.share-card-divider::before,
+.share-card-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,16,46,0.4), transparent);
+}
+.share-card-divider span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(200,16,46,0.7);
+  font-weight: 600;
 }
 .share-card:hover {
   transform: rotateY(-4deg) rotateX(3deg);
@@ -1715,44 +1819,45 @@ header.scrolled {
   position: relative;
   z-index: 2;
   text-align: center;
+  padding: 20px 0;
 }
 .share-card-eyebrow {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   letter-spacing: .25em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 12px;
+  color: #ff3856;
+  margin-bottom: 18px;
   display: inline-block;
-  padding: 4px 12px;
-  background: var(--accent-soft);
-  border: 1px solid rgba(200,16,46,0.3);
+  padding: 5px 14px;
+  background: rgba(200,16,46,0.18);
+  border: 1px solid rgba(200,16,46,0.45);
   border-radius: 999px;
+  font-weight: 700;
 }
 .share-card-cal {
-  font-size: 64px;
+  font-size: 72px;
   font-weight: 900;
   letter-spacing: -.06em;
   line-height: 1;
   font-family: 'JetBrains Mono', monospace;
-  background: linear-gradient(180deg, #fff 0%, #d4d4d8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #ffffff;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.4);
 }
 .share-card-cal small {
   font-size: 18px;
-  color: var(--text-3);
+  color: #a1a1aa;
   font-weight: 500;
   letter-spacing: 0;
-  -webkit-text-fill-color: var(--text-3);
 }
 .share-card-plan {
   font-size: 13px;
-  color: var(--text-2);
-  margin-top: 10px;
+  color: #d4d4d8;
+  margin-top: 14px;
   font-family: 'JetBrains Mono', monospace;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
 .share-card-macros {
@@ -1763,13 +1868,14 @@ header.scrolled {
   z-index: 2;
 }
 .share-macro {
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
   border-radius: 12px;
-  padding: 14px 10px;
+  padding: 16px 8px;
   text-align: center;
   position: relative;
   overflow: hidden;
+  backdrop-filter: blur(4px);
 }
 .share-macro::before {
   content: "";
@@ -1791,13 +1897,14 @@ header.scrolled {
   font-weight: 600;
 }
 .share-macro .val {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   font-family: 'JetBrains Mono', monospace;
   letter-spacing: -0.03em;
   line-height: 1;
+  color: #ffffff;
 }
-.share-macro .val small { font-size: 11px; color: var(--text-3); font-weight: 500; }
+.share-macro .val small { font-size: 11px; color: #71717a; font-weight: 500; }
 
 .share-macro.protein .label { color: #ef4444; }
 .share-macro.fats .label { color: #f59e0b; }
@@ -2062,6 +2169,168 @@ footer {
 }
 
 /* ============================================================
+   LANGUAGE TOGGLE BUTTON
+============================================================ */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-strong);
+  color: var(--text-1);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all var(--t);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.lang-toggle:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--accent);
+  color: var(--text-0);
+}
+.lang-toggle svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+}
+.lang-toggle .current {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+@media (max-width: 480px) {
+  .lang-toggle { padding: 8px 10px; font-size: 11px; }
+  .lang-toggle .current { font-size: 10px; }
+}
+
+/* ============================================================
+   "HOW IT WORKS" GUIDE BLOCK
+============================================================ */
+.how-it-works {
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-1) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: clamp(28px, 4vw, 44px);
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.how-it-works::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(200,16,46,0.08), transparent 70%);
+  pointer-events: none;
+}
+.how-it-works-head {
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 1;
+}
+.how-it-works-head h3 {
+  font-size: clamp(22px, 3vw, 28px);
+  margin-bottom: 8px;
+  letter-spacing: -0.025em;
+}
+.how-it-works-head p {
+  color: var(--text-2);
+  font-size: 15px;
+  max-width: 640px;
+  line-height: 1.7;
+}
+
+.steps-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+.step-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 22px;
+  position: relative;
+  transition: all var(--t);
+}
+.step-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-3);
+  transform: translateY(-3px);
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 12px rgba(200,16,46,0.3);
+}
+.step-card h4 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.step-card p {
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.help-cta {
+  margin-top: 24px;
+  background: linear-gradient(135deg, var(--accent-soft), transparent);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--r-md);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+.help-cta-text strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: var(--text-0);
+}
+.help-cta-text p {
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.6;
+  margin: 0;
+}
+.help-cta .btn { flex-shrink: 0; }
+
+@media (max-width: 600px) {
+  .help-cta { flex-direction: column; align-items: stretch; }
+  .help-cta .btn { width: 100%; }
+}
+
+/* ============================================================
    FINAL DESIGN POLISH
 ============================================================ */
 
@@ -2126,10 +2395,15 @@ button:focus-visible, .btn:focus-visible, .tab:focus-visible {
   .slider-range::-moz-range-thumb { width: 28px; height: 28px; }
 }
 
-/* Hero h1 better readability on dark glow */
-.hero h1 .accent {
-  text-shadow: 0 0 40px rgba(200,16,46,0.3);
+/* Hero h1 — ensure no clipping on accent text */
+.hero h1 {
+  overflow: visible;
+  word-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
 }
+.hero-content { overflow: visible; }
+.hero { overflow: visible; }
 
 /* Plan card subtle inner border highlight */
 .plan-card {
@@ -2254,6 +2528,170 @@ header.scrolled {
   .container { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
 }
 
+/* ============================================================
+   EXTRA POLISH ROUND 2
+============================================================ */
+
+/* Plan cards: refined inner glow on the tag */
+.plan-tag {
+  position: relative;
+  overflow: hidden;
+}
+.plan-tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.plan-card:hover .plan-tag::after { transform: translateX(100%); }
+
+/* Step cards in How It Works — connecting dots */
+.step-card { counter-increment: step; }
+.step-card::after {
+  content: "";
+  position: absolute;
+  top: 38px;
+  right: -16px;
+  width: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-strong), transparent);
+  opacity: 0.5;
+  display: none;
+}
+@media (min-width: 900px) {
+  .steps-flow { grid-template-columns: repeat(4, 1fr); }
+  .step-card:not(:last-child)::after { display: block; }
+  body.lang-ar .step-card::after { right: auto; left: -16px; transform: scaleX(-1); }
+}
+
+/* Diet cards refined */
+.diet-card {
+  isolation: isolate;
+}
+.diet-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at top, rgba(200,16,46,0.08), transparent 50%);
+  opacity: 0;
+  transition: opacity var(--t);
+  z-index: -1;
+}
+.diet-card:hover::after { opacity: 1; }
+
+/* Macro engine slider track refinement */
+.slider-range::-webkit-slider-thumb {
+  border-color: var(--accent);
+  background: #fff;
+}
+.slider-range:focus::-webkit-slider-thumb {
+  box-shadow: 0 4px 12px rgba(0,0,0,.6), 0 0 0 6px rgba(200,16,46,0.2);
+}
+
+/* Smooth tabs underline */
+.nutrition-tabs {
+  background: var(--bg-1);
+  position: relative;
+}
+
+/* Better mobile tabs */
+@media (max-width: 480px) {
+  .nutrition-tabs { width: 100%; }
+  .nutrition-tabs .tab { flex: 1; padding: 10px 16px; }
+}
+
+/* Hover lift refinement on exercise cards */
+.exercise-card {
+  transform-origin: bottom;
+  will-change: transform;
+}
+
+/* Anatomy panel polish */
+.anatomy-panel {
+  isolation: isolate;
+}
+.anatomy-panel:hover .muscle {
+  animation-duration: 1.5s;
+}
+
+/* Selection on numbers (no orange ugly highlight) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] { -moz-appearance: textfield; }
+
+/* Better empty state in explorer */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Discord button on Hero - refined */
+.hero-cta .btn { letter-spacing: 0.01em; }
+
+/* Improved focus ring for accessibility */
+.diet-card:focus-visible,
+.cut-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Slider value monospace alignment */
+.slider-value strong {
+  display: inline-block;
+  min-width: 32px;
+  text-align: center;
+}
+
+/* Logo padding consistent */
+.logo {
+  padding: 4px;
+  margin: -4px;
+  border-radius: 8px;
+  transition: background var(--t);
+}
+.logo:hover { background: rgba(255,255,255,0.03); }
+
+/* Improved card-gen-info typography */
+.card-gen-info p { font-size: 15px; }
+@media (max-width: 600px) {
+  .card-gen-info { text-align: center; }
+  .card-gen-info .card-actions { justify-content: center; }
+}
+
+/* Toast typography */
+.toast { font-weight: 500; }
+
+/* Section eyebrow consistency in Arabic */
+body.lang-ar .eyebrow { letter-spacing: 0.05em; }
+body.lang-ar .stat-label { letter-spacing: 0.05em; }
+body.lang-ar .plan-tag { letter-spacing: 0.05em; }
+body.lang-ar .featured-badge { letter-spacing: 0.05em; }
+body.lang-ar .field label { letter-spacing: 0.05em; }
+body.lang-ar .anatomy-info .label { letter-spacing: 0.05em; }
+body.lang-ar .modal-sub { font-size: 15px; }
+
+/* Arabic h1 line-height fix */
+body.lang-ar .hero h1 { line-height: 1.3; letter-spacing: -0.02em; }
+body.lang-ar .section-title { line-height: 1.3; letter-spacing: -0.02em; }
+
+/* Arabic body text spacing */
+body.lang-ar p { letter-spacing: 0; }
+body.lang-ar .hero-lede { line-height: 1.85; }
+
+/* Make sure hero title doesn't break weirdly in arabic */
+body.lang-ar .hero h1 br { display: none; }
+body.lang-ar .hero h1 { word-spacing: 0.05em; }
+
 </style>
 </head>
 <body>
@@ -2272,13 +2710,17 @@ header.scrolled {
       <span>Athlead <span class="logo-text-faint">/ by Nabeel</span></span>
     </a>
     <ul class="nav-links">
-      <li><a href="#plans">Programs</a></li>
-      <li><a href="#explorer">Exercises</a></li>
-      <li><a href="#nutrition">Nutrition</a></li>
-      <li><a href="#card">Macro Card</a></li>
+      <li><a href="#plans" data-en="Programs" data-ar="البرامج">Programs</a></li>
+      <li><a href="#explorer" data-en="Exercises" data-ar="التمارين">Exercises</a></li>
+      <li><a href="#nutrition" data-en="Nutrition" data-ar="التغذية">Nutrition</a></li>
+      <li><a href="#card" data-en="Macro Card" data-ar="بطاقة الماكروز">Macro Card</a></li>
     </ul>
-    <button class="btn btn-primary nav-cta" onclick="openDiscordModal()">
-      <span class="hide-mobile">Join</span> Discord
+    <button class="lang-toggle" id="langToggle" aria-label="Switch language" data-keep-ltr>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="no-flip"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span class="current" id="langCurrent">AR</span>
+    </button>
+    <button class="btn btn-primary nav-cta" onclick="openDiscordModal()" data-en="Discord" data-ar="ديسكورد">
+      Discord
     </button>
     <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -2288,10 +2730,10 @@ header.scrolled {
 
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#plans" data-mobile-link>Programs</a>
-  <a href="#explorer" data-mobile-link>Exercises</a>
-  <a href="#nutrition" data-mobile-link>Nutrition</a>
-  <a href="#card" data-mobile-link>Macro Card</a>
+  <a href="#plans" data-mobile-link data-en="Programs" data-ar="البرامج التدريبية">Programs</a>
+  <a href="#explorer" data-mobile-link data-en="Exercises" data-ar="مستكشف التمارين">Exercises</a>
+  <a href="#nutrition" data-mobile-link data-en="Nutrition" data-ar="التغذية والسعرات">Nutrition</a>
+  <a href="#card" data-mobile-link data-en="Macro Card" data-ar="بطاقة الماكروز">Macro Card</a>
 </div>
 
 <main>
@@ -2304,25 +2746,25 @@ header.scrolled {
     <div class="hero-content">
       <div class="reveal">
         <div class="hero-badges">
-          <span class="hero-badge">Evidence-based</span>
-          <span class="hero-badge">No fluff</span>
-          <span class="hero-badge">Lifters only</span>
+          <span class="hero-badge" data-en="Evidence-based" data-ar="مبني على الأدلة">Evidence-based</span>
+          <span class="hero-badge" data-en="No fluff" data-ar="بدون حشو">No fluff</span>
+          <span class="hero-badge" data-en="Lifters only" data-ar="للمتدربين فقط">Lifters only</span>
         </div>
       </div>
 
-      <h1 class="reveal">Train by <span class="accent">mechanics</span>,<br>not by myth.</h1>
+      <h1 class="reveal" data-en-html="Build muscle with &lt;span class=&quot;accent&quot;&gt;science&lt;/span&gt;, not bro-science." data-ar-html="ابني عضلاتك &lt;span class=&quot;accent&quot;&gt;بالعلم&lt;/span&gt;، مش بالخرافات.">Build muscle with <span class="accent">science</span>, not bro-science.</h1>
 
-      <p class="hero-lede reveal">
+      <p class="hero-lede reveal" data-en="Athlead is a community for lifters who want results grounded in evidence: muscle fiber direction, joint torque, force-length relationships, and progressive overload. Built by science, refined by practice." data-ar="مجتمع Athlead يجمع المتدربين الذين يبحثون عن نتائج مبنية على الأدلة: اتجاه الألياف العضلية، عزم المفاصل، علاقة القوة والطول، والإضافة التدريجية. مبني على العلم، مصقول بالممارسة.">
         Athlead is a community for lifters who want results grounded in evidence: muscle fiber direction, joint torque, force-length relationships, and progressive overload. Built by science, refined by practice.
       </p>
 
       <div class="hero-cta reveal">
         <button class="btn btn-primary btn-lg" onclick="openDiscordModal()">
-          <svg width="18" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          Join the Community
+          <svg class="no-flip" width="18" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          <span data-en="Join the Community" data-ar="انضم للمجتمع">Join the Community</span>
         </button>
         <a href="#explorer" class="btn btn-secondary btn-lg">
-          Explore Movement Library
+          <span data-en="Explore Movement Library" data-ar="استكشف مكتبة الحركات">Explore Movement Library</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
@@ -2330,24 +2772,24 @@ header.scrolled {
       <div class="hero-stats reveal">
         <div class="stat">
           <div class="stat-num" data-count="14">0</div>
-          <div class="stat-label">Functions</div>
+          <div class="stat-label" data-en="Functions" data-ar="الوظائف">Functions</div>
         </div>
         <div class="stat">
           <div class="stat-num" data-count="42">0</div>
-          <div class="stat-label">Exercises</div>
+          <div class="stat-label" data-en="Exercises" data-ar="التمارين">Exercises</div>
         </div>
         <div class="stat">
           <div class="stat-num" data-count="4">0</div>
-          <div class="stat-label">Programs</div>
+          <div class="stat-label" data-en="Programs" data-ar="البرامج">Programs</div>
         </div>
         <div class="stat">
           <div class="stat-num" data-count="3">0</div>
-          <div class="stat-label">Phases</div>
+          <div class="stat-label" data-en="Phases" data-ar="المراحل">Phases</div>
         </div>
       </div>
 
       <div class="scroll-hint reveal">
-        <span>Scroll</span>
+        <span data-en="Scroll" data-ar="مرّر">Scroll</span>
         <div class="line"></div>
       </div>
     </div>
@@ -2361,12 +2803,12 @@ header.scrolled {
   <div class="container">
     <div class="community-card reveal">
       <div>
-        <span class="eyebrow">Discord Community</span>
-        <h3>A serious space for serious lifters.</h3>
-        <p>Discuss research, share progress, get form checks, and refine programming. No drama, no fluff — just lifters that respect the process.</p>
+        <span class="eyebrow" data-en="Discord Community" data-ar="مجتمع ديسكورد">Discord Community</span>
+        <h3 data-en="A serious space for serious lifters." data-ar="مساحة جادة للمتدربين الجادين.">A serious space for serious lifters.</h3>
+        <p data-en="Discuss research, share progress, get form checks, and refine programming. No drama, no fluff — just lifters that respect the process." data-ar="ناقش الأبحاث، شارك تقدمك، احصل على تقييم الأداء الحركي، وحسّن برامجك التدريبية. لا دراما، لا حشو — فقط متدربون يحترمون العملية.">Discuss research, share progress, get form checks, and refine programming. No drama, no fluff — just lifters that respect the process.</p>
       </div>
       <button class="btn btn-primary btn-lg" onclick="openDiscordModal()">
-        Join Server
+        <span data-en="Join Server" data-ar="انضم للسيرفر">Join Server</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </div>
@@ -2379,16 +2821,51 @@ header.scrolled {
 <section id="plans">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Programming</span>
-      <h2 class="section-title">Training Programs</h2>
-      <p class="section-subtitle" style="margin: 0 auto;">Four evidence-based splits. Each engineered around frequency, recovery, and stimulus distribution.</p>
+      <span class="eyebrow" data-en="Programming" data-ar="البرمجة التدريبية">Programming</span>
+      <h2 class="section-title" data-en="Training Programs" data-ar="البرامج التدريبية">Training Programs</h2>
+      <p class="section-subtitle" style="margin: 0 auto;" data-en="Four evidence-based splits. Each engineered around frequency, recovery, and stimulus distribution." data-ar="أربعة برامج تدريبية مبنية على الأدلة. كلٌّ منها مهندس حول التردد، الاستشفاء، وتوزيع التحفيز.">Four evidence-based splits. Each engineered around frequency, recovery, and stimulus distribution.</p>
     </div>
 
-    <div class="plans-notice reveal">
-      <div class="icon">!</div>
-      <div>
-        <strong>How to read these spreadsheets</strong>
-        <p>The Excel files don't list traditional exercise names. Instead, they list <strong>Movement Functions</strong> (e.g. "Horizontal Adduction", "Vertical Pull"). Use the <a href="#explorer">Movement Function Explorer</a> below to pick the best exercise for each slot based on your equipment and biomechanics.</p>
+    <!-- HOW IT WORKS - The new explainer block -->
+    <div class="how-it-works reveal">
+      <div class="how-it-works-head">
+        <span class="eyebrow" data-en="How It Works" data-ar="كيف يعمل النظام">How It Works</span>
+        <h3 data-en="The spreadsheets give you a structure — you fill it with exercises that fit you." data-ar="الجداول تعطيك هيكلاً — وأنت تملؤه بالتمارين التي تناسبك.">The spreadsheets give you a structure — you fill it with exercises that fit you.</h3>
+        <p data-en="Every Excel file lists Movement Functions instead of exercise names. This forces you to think in mechanics — not in 'bench press' but in 'Horizontal Adduction'. You then choose the actual exercise from the Explorer below, based on your equipment and your weak points." data-ar="كل ملف إكسل يحتوي على وظائف حركية بدل أسماء التمارين التقليدية. هذا يجبرك على التفكير ميكانيكياً — لا 'بنش برس' بل 'Horizontal Adduction'. بعدها تختار التمرين الفعلي من المستكشف بالأسفل، بناءً على معداتك ونقاط ضعفك.">Every Excel file lists Movement Functions instead of exercise names. This forces you to think in mechanics — not in "bench press" but in "Horizontal Adduction". You then choose the actual exercise from the Explorer below, based on your equipment and your weak points.</p>
+      </div>
+
+      <div class="steps-flow">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h4 data-en="Pick a Program" data-ar="اختر برنامجاً">Pick a Program</h4>
+          <p data-en="Choose one of the four splits below based on your training experience and weekly availability." data-ar="اختر واحداً من البرامج الأربعة بناءً على خبرتك التدريبية وعدد الأيام المتاحة لك أسبوعياً.">Choose one of the four splits below based on your training experience and weekly availability.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h4 data-en="Download the Excel" data-ar="حمّل ملف الإكسل">Download the Excel</h4>
+          <p data-en="The sheet shows you the framework: how many sessions per week, which functions to train each day, sets, reps, and rest." data-ar="الجدول يعرض لك الإطار: عدد الجلسات أسبوعياً، الوظائف الحركية لكل يوم، عدد المجاميع، التكرارات، والراحة.">The sheet shows you the framework: how many sessions per week, which functions to train each day, sets, reps, and rest.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h4 data-en="Match Functions to Exercises" data-ar="اربط الوظائف بالتمارين">Match Functions to Exercises</h4>
+          <p data-en="Use the Movement Function Explorer below. For each function in your sheet, pick a top-3 exercise that matches your gym setup." data-ar="استخدم مستكشف الوظائف الحركية بالأسفل. لكل وظيفة في جدولك، اختر واحداً من أفضل 3 تمارين يتوافق مع معدات صالتك.">Use the Movement Function Explorer below. For each function in your sheet, pick a top-3 exercise that matches your gym setup.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h4 data-en="Order by Weak Points" data-ar="رتّب حسب نقاط الضعف">Order by Weak Points</h4>
+          <p data-en="Place exercises that target your weakest muscles first — when energy and focus are highest. Strong areas come later in the session." data-ar="ضع التمارين التي تستهدف نقاط ضعفك في البداية — حيث الطاقة والتركيز في أعلى مستوياتهما. المناطق القوية تأتي لاحقاً في الجلسة.">Place exercises that target your weakest muscles first — when energy and focus are highest. Strong areas come later in the session.</p>
+        </div>
+      </div>
+
+      <div class="help-cta">
+        <div class="help-cta-text">
+          <strong data-en="Need help structuring your sheet?" data-ar="تحتاج مساعدة في هيكلة جدولك؟">Need help structuring your sheet?</strong>
+          <p data-en="Join the Discord and ask. Members and lifters in the community will help you adapt the program to your equipment, schedule, and weak points." data-ar="انضم لسيرفر الديسكورد واطلب المساعدة. أعضاء المجتمع سيساعدونك في تكييف البرنامج مع معداتك، جدولك، ونقاط ضعفك.">Join the Discord and ask. Members and lifters in the community will help you adapt the program to your equipment, schedule, and weak points.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openDiscordModal()">
+          <svg class="no-flip" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          <span data-en="Ask in Discord" data-ar="اسأل في ديسكورد">Ask in Discord</span>
+        </button>
       </div>
     </div>
 
@@ -2396,13 +2873,13 @@ header.scrolled {
 
       <article class="plan-card reveal">
         <span class="plan-tag">High Frequency</span>
-        <h3>Full Body Every Other Day</h3>
+        <h3 data-en="Full Body Every Other Day" data-ar="الجسم الكامل كل يومين">Full Body Every Other Day</h3>
         <div class="plan-acronym">FBEOD · 3–4×/week</div>
-        <p>Hits every muscle 3+ times weekly with built-in recovery days between sessions. Maximizes MPS frequency (Schoenfeld et al.) without exceeding systemic recovery capacity. Ideal for natural lifters who respond to higher frequency.</p>
+        <p data-en="Hits every muscle 3+ times weekly with built-in recovery days between sessions. Maximizes MPS frequency (Schoenfeld et al.) without exceeding systemic recovery capacity. Ideal for natural lifters who respond to higher frequency." data-ar="يستهدف كل عضلة 3+ مرات أسبوعياً مع أيام استشفاء بين الجلسات. يعظّم تردد بناء البروتين العضلي (Schoenfeld et al.) دون تجاوز قدرة الاستشفاء الكلية. مثالي للمتدربين الطبيعيين الذين يستجيبون للتردد العالي.">Hits every muscle 3+ times weekly with built-in recovery days between sessions. Maximizes MPS frequency (Schoenfeld et al.) without exceeding systemic recovery capacity. Ideal for natural lifters who respond to higher frequency.</p>
         <div class="plan-meta">
-          <div>Days <strong>3–4</strong></div>
-          <div>Freq <strong>3×/wk</strong></div>
-          <div>Level <strong>All</strong></div>
+          <div><span data-en="Days" data-ar="أيام">Days</span> <strong>3–4</strong></div>
+          <div><span data-en="Freq" data-ar="التردد">Freq</span> <strong>3×/wk</strong></div>
+          <div><span data-en="Level" data-ar="المستوى">Level</span> <strong>All</strong></div>
         </div>
 
         <a href="programs/FBEOD.xlsx" download class="btn btn-secondary btn-block" data-plan-download="FBEOD">
@@ -2413,52 +2890,52 @@ header.scrolled {
 
       <article class="plan-card reveal">
         <span class="plan-tag">Balanced</span>
-        <h3>Upper / Lower</h3>
+        <h3 data-en="Upper / Lower" data-ar="علوي / سفلي">Upper / Lower</h3>
         <div class="plan-acronym">UL · 4–5×/week · ULURULR · ULR</div>
-        <p>Two structural variants: <strong>ULURULR</strong> biases the upper body (3 upper / 2 lower per week) for lifters whose lower body recovers faster or who want torso emphasis. <strong>ULR</strong> uses balanced 2/2 frequency with recovery built-in.</p>
+        <p data-en-html="Two structural variants: &lt;strong&gt;ULURULR&lt;/strong&gt; biases the upper body (3 upper / 2 lower per week) for lifters whose lower body recovers faster or who want torso emphasis. &lt;strong&gt;ULR&lt;/strong&gt; uses balanced 2/2 frequency with recovery built-in." data-ar-html="نوعان هيكليان: &lt;strong&gt;ULURULR&lt;/strong&gt; يميل للجزء العلوي (3 علوي / 2 سفلي أسبوعياً) للمتدربين الذين يستشفي جسمهم السفلي بسرعة. &lt;strong&gt;ULR&lt;/strong&gt; يستخدم تردداً متوازناً 2/2 مع استشفاء مدمج.">Two structural variants: <strong>ULURULR</strong> biases the upper body (3 upper / 2 lower per week) for lifters whose lower body recovers faster or who want torso emphasis. <strong>ULR</strong> uses balanced 2/2 frequency with recovery built-in.</p>
         <div class="plan-meta">
-          <div>Days <strong>4–5</strong></div>
-          <div>Variants <strong>2</strong></div>
-          <div>Level <strong>Inter+</strong></div>
+          <div><span data-en="Days" data-ar="أيام">Days</span> <strong>4–5</strong></div>
+          <div><span data-en="Variants" data-ar="الأنواع">Variants</span> <strong>2</strong></div>
+          <div><span data-en="Level" data-ar="المستوى">Level</span> <strong>Inter+</strong></div>
         </div>
 
         <a href="programs/UL.xlsx" download class="btn btn-secondary btn-block" data-plan-download="UL">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-          Download Excel
+          <span data-en="Download Excel" data-ar="حمّل ملف الإكسل">Download Excel</span>
         </a>
       </article>
 
       <article class="plan-card reveal">
         <span class="plan-tag">Hybrid · Advanced</span>
-        <h3>PPL / Upper-Lower Hybrid</h3>
+        <h3 data-en="PPL / Upper-Lower Hybrid" data-ar="PPL / علوي-سفلي هجين">PPL / Upper-Lower Hybrid</h3>
         <div class="plan-acronym">PPL-UL · 5×/week</div>
-        <p>An advanced 5-day fusion: Push / Pull / Legs followed by Upper / Lower. You get the volume distribution benefits of PPL plus a second hit on the torso and lower body via UL — all within one week. Excellent for advanced lifters seeking high volume with smart recovery.</p>
+        <p data-en="An advanced 5-day fusion: Push / Pull / Legs followed by Upper / Lower. You get the volume distribution benefits of PPL plus a second hit on the torso and lower body via UL — all within one week. Excellent for advanced lifters seeking high volume with smart recovery." data-ar="دمج متقدم لـ 5 أيام: Push / Pull / Legs تليها Upper / Lower. تحصل على فوائد توزيع الحجم في PPL بالإضافة لضربة ثانية للجذع والجسم السفلي عبر UL — كل ذلك في أسبوع واحد. ممتاز للمتدربين المتقدمين الذين يسعون لحجم عالٍ مع استشفاء ذكي.">An advanced 5-day fusion: Push / Pull / Legs followed by Upper / Lower. You get the volume distribution benefits of PPL plus a second hit on the torso and lower body via UL — all within one week. Excellent for advanced lifters seeking high volume with smart recovery.</p>
         <div class="plan-meta">
-          <div>Days <strong>5</strong></div>
-          <div>Volume <strong>High</strong></div>
-          <div>Level <strong>Adv.</strong></div>
+          <div><span data-en="Days" data-ar="أيام">Days</span> <strong>5</strong></div>
+          <div><span data-en="Volume" data-ar="الحجم">Volume</span> <strong>High</strong></div>
+          <div><span data-en="Level" data-ar="المستوى">Level</span> <strong>Adv.</strong></div>
         </div>
 
         <a href="programs/PPL-UL.xlsx" download class="btn btn-secondary btn-block" data-plan-download="PPL-UL">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-          Download Excel
+          <span data-en="Download Excel" data-ar="حمّل ملف الإكسل">Download Excel</span>
         </a>
       </article>
 
       <article class="plan-card reveal">
         <span class="plan-tag">Mechanical</span>
-        <h3>Anterior / Posterior</h3>
+        <h3 data-en="Anterior / Posterior" data-ar="أمامي / خلفي">Anterior / Posterior</h3>
         <div class="plan-acronym">A/P · 4×/week</div>
-        <p>Splits the body by <strong>movement plane</strong> rather than muscle group. Anterior days train chest, quads, and anterior delts; Posterior days target back, hamstrings, glutes, and rear delts. Reduces overlapping joint stress and creates true antagonist recovery — an underrated split for joint longevity.</p>
+        <p data-en-html="Splits the body by &lt;strong&gt;movement plane&lt;/strong&gt; rather than muscle group. Anterior days train chest, quads, and anterior delts; Posterior days target back, hamstrings, glutes, and rear delts. Reduces overlapping joint stress and creates true antagonist recovery — an underrated split for joint longevity." data-ar-html="يقسّم الجسم حسب &lt;strong&gt;المستوى الحركي&lt;/strong&gt; بدلاً من المجموعة العضلية. أيام Anterior تدرّب الصدر والكوادز والدلت الأمامي؛ أيام Posterior تستهدف الظهر والهامسترنغ والجلوت والدلت الخلفي. يقلل من إجهاد المفاصل المتداخل ويوفر استشفاءً حقيقياً للعضلات المضادة — تقسيم لا يحظى بحقه لطول عمر المفاصل.">Splits the body by <strong>movement plane</strong> rather than muscle group. Anterior days train chest, quads, and anterior delts; Posterior days target back, hamstrings, glutes, and rear delts. Reduces overlapping joint stress and creates true antagonist recovery — an underrated split for joint longevity.</p>
         <div class="plan-meta">
-          <div>Days <strong>4</strong></div>
-          <div>Logic <strong>Plane</strong></div>
-          <div>Level <strong>All</strong></div>
+          <div><span data-en="Days" data-ar="أيام">Days</span> <strong>4</strong></div>
+          <div><span data-en="Logic" data-ar="المنطق">Logic</span> <strong>Plane</strong></div>
+          <div><span data-en="Level" data-ar="المستوى">Level</span> <strong>All</strong></div>
         </div>
 
         <a href="programs/Anterior-Posterior.xlsx" download class="btn btn-secondary btn-block" data-plan-download="AP">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-          Download Excel
+          <span data-en="Download Excel" data-ar="حمّل ملف الإكسل">Download Excel</span>
         </a>
       </article>
 
@@ -2472,23 +2949,23 @@ header.scrolled {
 <section id="explorer">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Biomechanics</span>
-      <h2 class="section-title">Movement Function Explorer</h2>
-      <p class="section-subtitle" style="margin: 0 auto;">Pick a muscle, then a movement function. We'll show you the top exercises ranked by how well they match the muscle's fiber direction, line of pull, and resistance profile.</p>
+      <span class="eyebrow" data-en="Biomechanics" data-ar="الميكانيكا الحيوية">Biomechanics</span>
+      <h2 class="section-title" data-en="Movement Function Explorer" data-ar="مستكشف الوظائف الحركية">Movement Function Explorer</h2>
+      <p class="section-subtitle" style="margin: 0 auto;" data-en="Pick a muscle, then a movement function. We'll show you the top exercises ranked by how well they match the muscle's fiber direction, line of pull, and resistance profile." data-ar="اختر عضلة، ثم وظيفة حركية. سنعرض لك أفضل التمارين مرتبة حسب مدى توافقها مع اتجاه الألياف العضلية، خط السحب، ومنحنى المقاومة.">Pick a muscle, then a movement function. We'll show you the top exercises ranked by how well they match the muscle's fiber direction, line of pull, and resistance profile.</p>
     </div>
 
     <div class="explorer reveal">
       <div class="explorer-controls">
         <div class="field">
-          <label for="muscleSelect">Muscle Group</label>
+          <label for="muscleSelect" data-en="Muscle Group" data-ar="المجموعة العضلية">Muscle Group</label>
           <select id="muscleSelect" class="select">
-            <option value="">— Select muscle —</option>
+            <option value="" data-en="— Select muscle —" data-ar="— اختر عضلة —">— Select muscle —</option>
           </select>
         </div>
         <div class="field">
-          <label for="functionSelect">Movement Function</label>
+          <label for="functionSelect" data-en="Movement Function" data-ar="الوظيفة الحركية">Movement Function</label>
           <select id="functionSelect" class="select" disabled>
-            <option value="">— Select function —</option>
+            <option value="" data-en="— Select function —" data-ar="— اختر وظيفة —">— Select function —</option>
           </select>
         </div>
       </div>
@@ -2498,7 +2975,7 @@ header.scrolled {
       <div class="exercise-results" id="exerciseResults">
         <div class="empty-state">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <div>Select a muscle group and a movement function to see ranked exercise recommendations.</div>
+          <div data-en="Select a muscle group and a movement function to see ranked exercise recommendations." data-ar="اختر مجموعة عضلية ووظيفة حركية لرؤية أفضل التمارين الموصى بها.">Select a muscle group and a movement function to see ranked exercise recommendations.</div>
         </div>
       </div>
     </div>
@@ -2511,75 +2988,75 @@ header.scrolled {
 <section id="nutrition">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Step 1 · Maintenance Calories</span>
-      <h2 class="section-title">Find Your TDEE</h2>
-      <p class="section-subtitle" style="margin: 0 auto;">Total Daily Energy Expenditure is your starting point. Either enter what you already know, or use the calculator below.</p>
+      <span class="eyebrow" data-en="Step 1 · Maintenance Calories" data-ar="الخطوة 1 · سعرات الثبات">Step 1 · Maintenance Calories</span>
+      <h2 class="section-title" data-en="Find Your TDEE" data-ar="احسب سعرات ثباتك">Find Your TDEE</h2>
+      <p class="section-subtitle" style="margin: 0 auto;" data-en="Total Daily Energy Expenditure is your starting point. Either enter what you already know, or use the calculator below." data-ar="إجمالي الإنفاق اليومي للطاقة (TDEE) هو نقطة البداية. إما أدخل ما تعرفه، أو استخدم الحاسبة بالأسفل.">Total Daily Energy Expenditure is your starting point. Either enter what you already know, or use the calculator below.</p>
     </div>
 
     <div class="reveal">
       <div class="nutrition-tabs">
-        <button class="tab active" data-tab="calculate">Calculate it</button>
-        <button class="tab" data-tab="manual">I know my TDEE</button>
+        <button class="tab active" data-tab="calculate" data-en="Calculate it" data-ar="احسبها">Calculate it</button>
+        <button class="tab" data-tab="manual" data-en="I know my TDEE" data-ar="أعرف سعراتي">I know my TDEE</button>
       </div>
 
       <div class="calc-panel">
         <div id="tab-calculate">
           <div class="calc-grid">
             <div class="field">
-              <label>Sex</label>
+              <label data-en="Sex" data-ar="الجنس">Sex</label>
               <select id="sex" class="select">
-                <option value="male">Male</option>
-                <option value="female">Female</option>
+                <option value="male" data-en="Male" data-ar="ذكر">Male</option>
+                <option value="female" data-en="Female" data-ar="أنثى">Female</option>
               </select>
             </div>
             <div class="field">
-              <label>Age (yrs)</label>
+              <label data-en="Age (yrs)" data-ar="العمر (سنة)">Age (yrs)</label>
               <input type="number" id="age" class="input" min="13" max="90" value="25">
             </div>
             <div class="field">
-              <label>Weight (kg)</label>
+              <label data-en="Weight (kg)" data-ar="الوزن (كغ)">Weight (kg)</label>
               <input type="number" id="weight" class="input" min="30" max="250" value="75" step="0.1">
             </div>
             <div class="field">
-              <label>Height (cm)</label>
+              <label data-en="Height (cm)" data-ar="الطول (سم)">Height (cm)</label>
               <input type="number" id="height" class="input" min="120" max="230" value="175">
             </div>
             <div class="field" style="grid-column: 1 / -1;">
-              <label>Activity Level</label>
+              <label data-en="Activity Level" data-ar="مستوى النشاط">Activity Level</label>
               <select id="activity" class="select">
-                <option value="1.2">Sedentary (desk job, no exercise)</option>
-                <option value="1.375">Light (1–3 sessions/week)</option>
-                <option value="1.55" selected>Moderate (3–5 sessions/week)</option>
-                <option value="1.725">High (6–7 sessions/week)</option>
-                <option value="1.9">Athlete (physical job + training)</option>
+                <option value="1.2" data-en="Sedentary (desk job, no exercise)" data-ar="خامل (عمل مكتبي، بدون رياضة)">Sedentary (desk job, no exercise)</option>
+                <option value="1.375" data-en="Light (1–3 sessions/week)" data-ar="خفيف (1-3 جلسات أسبوعياً)">Light (1–3 sessions/week)</option>
+                <option value="1.55" selected data-en="Moderate (3–5 sessions/week)" data-ar="معتدل (3-5 جلسات أسبوعياً)">Moderate (3–5 sessions/week)</option>
+                <option value="1.725" data-en="High (6–7 sessions/week)" data-ar="عالي (6-7 جلسات أسبوعياً)">High (6–7 sessions/week)</option>
+                <option value="1.9" data-en="Athlete (physical job + training)" data-ar="رياضي (عمل بدني + تدريب)">Athlete (physical job + training)</option>
               </select>
             </div>
           </div>
 
           <div class="thermodynamics-note">
             <span class="icon">!</span>
-            <p><strong>Reality check:</strong> Your body obeys thermodynamics, but calorie calculators don't capture everything. NEAT (non-exercise activity thermogenesis), thyroid output, and adaptive thermogenesis can swing TDEE by ±300 kcal. Treat this number as a <strong>starting point</strong> — adjust based on 2-week trends in body weight, not daily fluctuations.</p>
+            <p data-en-html="&lt;strong&gt;Reality check:&lt;/strong&gt; Your body obeys thermodynamics, but calorie calculators don't capture everything. NEAT (non-exercise activity thermogenesis), thyroid output, and adaptive thermogenesis can swing TDEE by ±300 kcal. Treat this number as a &lt;strong&gt;starting point&lt;/strong&gt; — adjust based on 2-week trends in body weight, not daily fluctuations." data-ar-html="&lt;strong&gt;تنبيه واقعي:&lt;/strong&gt; جسمك يخضع لقوانين الديناميكا الحرارية، لكن حاسبات السعرات لا تلتقط كل شيء. NEAT (الحرارة الناتجة من النشاط غير الرياضي)، نشاط الغدة الدرقية، والتكيف الحراري قد تغير TDEE بمقدار ±300 سعرة. اعتبر هذا الرقم &lt;strong&gt;نقطة بداية&lt;/strong&gt; — عدّل بناءً على متوسطات الوزن لمدة أسبوعين، لا التذبذبات اليومية."><strong>Reality check:</strong> Your body obeys thermodynamics, but calorie calculators don't capture everything. NEAT (non-exercise activity thermogenesis), thyroid output, and adaptive thermogenesis can swing TDEE by ±300 kcal. Treat this number as a <strong>starting point</strong> — adjust based on 2-week trends in body weight, not daily fluctuations.</p>
           </div>
         </div>
 
         <div id="tab-manual" style="display: none;">
           <div class="field" style="max-width: 360px;">
-            <label>Your Maintenance Calories (kcal)</label>
+            <label data-en="Your Maintenance Calories (kcal)" data-ar="سعرات ثباتك (kcal)">Your Maintenance Calories (kcal)</label>
             <input type="number" id="manualTDEE" class="input" min="800" max="6000" placeholder="e.g. 2400">
           </div>
           <div class="field" style="max-width: 360px; margin-top: 16px;">
-            <label>Bodyweight (kg) · for macros</label>
+            <label data-en="Bodyweight (kg) · for macros" data-ar="وزن الجسم (كغ) · لحساب الماكروز">Bodyweight (kg) · for macros</label>
             <input type="number" id="manualWeight" class="input" min="30" max="250" placeholder="e.g. 75" step="0.1">
           </div>
           <div class="thermodynamics-note">
             <span class="icon">i</span>
-            <p><strong>Tip:</strong> If you've tracked food and bodyweight for 2+ weeks at a stable intake, that average intake <em>is</em> your real-world TDEE. That's more accurate than any equation.</p>
+            <p data-en-html="&lt;strong&gt;Tip:&lt;/strong&gt; If you've tracked food and bodyweight for 2+ weeks at a stable intake, that average intake &lt;em&gt;is&lt;/em&gt; your real-world TDEE. That's more accurate than any equation." data-ar-html="&lt;strong&gt;نصيحة:&lt;/strong&gt; إذا تتبعت طعامك ووزنك لمدة أسبوعين أو أكثر بسعرات ثابتة، فمتوسط استهلاكك &lt;em&gt;هو&lt;/em&gt; سعرات ثباتك الحقيقية. هذا أدق من أي معادلة."><strong>Tip:</strong> If you've tracked food and bodyweight for 2+ weeks at a stable intake, that average intake <em>is</em> your real-world TDEE. That's more accurate than any equation.</p>
           </div>
         </div>
 
         <div class="tdee-display">
           <div>
-            <div class="label">Estimated TDEE</div>
+            <div class="label" data-en="Estimated TDEE" data-ar="سعرات الثبات المقدرة">Estimated TDEE</div>
           </div>
           <div class="value" id="tdeeValue">—</div>
         </div>
@@ -2588,55 +3065,55 @@ header.scrolled {
 
     <div style="margin-top: 60px;" class="reveal">
       <div class="section-head" style="margin-bottom: 0;">
-        <span class="eyebrow">Step 2 · Choose Your Phase</span>
-        <h2 class="section-title" style="font-size: clamp(28px, 4vw, 36px);">Pick a Nutrition Phase</h2>
+        <span class="eyebrow" data-en="Step 2 · Choose Your Phase" data-ar="الخطوة 2 · اختر المرحلة">Step 2 · Choose Your Phase</span>
+        <h2 class="section-title" style="font-size: clamp(28px, 4vw, 36px);" data-en="Pick a Nutrition Phase" data-ar="اختر مرحلة غذائية">Pick a Nutrition Phase</h2>
       </div>
 
       <div class="diet-plans" id="dietPlans">
 
         <div class="diet-card" data-plan="bulk">
-          <h4>Lean Bulk</h4>
+          <h4 data-en="Lean Bulk" data-ar="تضخيم نظيف">Lean Bulk</h4>
           <div class="diet-formula">TDEE + 200 kcal</div>
-          <p>A modest surplus designed to maximize muscle growth while minimizing fat gain. Best for lifters who've built a solid base and have time on their side.</p>
+          <p data-en="A modest surplus designed to maximize muscle growth while minimizing fat gain. Best for lifters who've built a solid base and have time on their side." data-ar="فائض معتدل مصمم لتعظيم نمو العضلات مع تقليل اكتساب الدهون. الأفضل للمتدربين الذين بنوا أساساً قوياً ولديهم متسع من الوقت.">A modest surplus designed to maximize muscle growth while minimizing fat gain. Best for lifters who've built a solid base and have time on their side.</p>
           <div class="diet-target" id="bulkCal">—<small> kcal</small></div>
           <div class="diet-rate">≈ +0.2 kg/week</div>
         </div>
 
         <div class="diet-card featured active" data-plan="maingain">
-          <span class="featured-badge">Recommended</span>
-          <h4>Maingaining</h4>
+          <span class="featured-badge" data-en="Recommended" data-ar="موصى به">Recommended</span>
+          <h4 data-en="Maingaining" data-ar="ثبات وتطور">Maingaining</h4>
           <div class="diet-formula">= TDEE</div>
-          <p>The smartest path for most lifters. Eat at maintenance, train hard, and let body recomposition do its work — slow muscle gain, slow fat loss, no psychological drain. Sustainable forever.</p>
+          <p data-en="The smartest path for most lifters. Eat at maintenance, train hard, and let body recomposition do its work — slow muscle gain, slow fat loss, no psychological drain. Sustainable forever." data-ar="المسار الأذكى لمعظم المتدربين. تناول سعرات الثبات، تمرّن بقوة، ودع إعادة تكوين الجسم تقوم بعملها — نمو عضلي بطيء، خسارة دهون بطيئة، بدون إرهاق نفسي. مستدام للأبد.">The smartest path for most lifters. Eat at maintenance, train hard, and let body recomposition do its work — slow muscle gain, slow fat loss, no psychological drain. Sustainable forever.</p>
           <div class="diet-target" id="mainCal">—<small> kcal</small></div>
-          <div class="diet-rate">≈ recomposition</div>
+          <div class="diet-rate" data-en="≈ recomposition" data-ar="≈ إعادة تكوين">≈ recomposition</div>
         </div>
 
         <div class="diet-card" data-plan="cutting">
-          <h4>Cutting</h4>
-          <div class="diet-formula">TDEE − deficit</div>
-          <p>Strategic fat loss. Choose your aggressiveness based on your goals, training experience, and timeline.</p>
+          <h4 data-en="Cutting" data-ar="تنشيف">Cutting</h4>
+          <div class="diet-formula" data-en="TDEE − deficit" data-ar="TDEE − عجز">TDEE − deficit</div>
+          <p data-en="Strategic fat loss. Choose your aggressiveness based on your goals, training experience, and timeline." data-ar="خسارة دهون استراتيجية. اختر شدة العجز بناءً على أهدافك، خبرتك التدريبية، وجدولك الزمني.">Strategic fat loss. Choose your aggressiveness based on your goals, training experience, and timeline.</p>
           <div class="diet-target" id="cutCal">—<small> kcal</small></div>
-          <div class="diet-rate" id="cutRate">Choose option below</div>
+          <div class="diet-rate" id="cutRate" data-en="Choose option below" data-ar="اختر خياراً بالأسفل">Choose option below</div>
 
           <div class="cut-options">
             <div class="cut-option active" data-cut="aggressive">
-              <div class="name">Aggressive Cut <span style="font-size:11px;color:var(--text-3);">−40%</span></div>
+              <div class="name"><span data-en="Aggressive Cut" data-ar="تنشيف سريع">Aggressive Cut</span> <span style="font-size:11px;color:var(--text-3);">−40%</span></div>
               <div class="desc" id="aggRate">— kg/week</div>
             </div>
             <div class="cut-option" data-cut="sustainable">
-              <div class="name">Long Sustainable <span style="font-size:11px;color:var(--text-3);">−20%</span></div>
+              <div class="name"><span data-en="Long Sustainable" data-ar="تنشيف بطيء مستدام">Long Sustainable</span> <span style="font-size:11px;color:var(--text-3);">−20%</span></div>
               <div class="desc" id="susRate">— kg/week</div>
             </div>
             <div class="cut-option" data-cut="custom">
-              <div class="name">Custom Target <span style="font-size:11px;color:var(--text-3);">user-defined</span></div>
-              <div class="desc">Set your own fat-loss goal</div>
+              <div class="name"><span data-en="Custom Target" data-ar="هدف مخصص">Custom Target</span> <span style="font-size:11px;color:var(--text-3);" data-en="user-defined" data-ar="يحدده المستخدم">user-defined</span></div>
+              <div class="desc" data-en="Set your own fat-loss goal" data-ar="حدد هدفك الخاص لخسارة الدهون">Set your own fat-loss goal</div>
             </div>
             <div class="custom-cut-fields" id="customCutFields">
-              <input type="number" id="customKg" class="input" placeholder="Fat to lose (kg)" min="0.5" step="0.5">
-              <input type="number" id="customWeeks" class="input" placeholder="Duration (weeks)" min="1" step="1">
+              <input type="number" id="customKg" class="input" placeholder="Fat to lose (kg)" min="0.5" step="0.5" data-en-placeholder="Fat to lose (kg)" data-ar-placeholder="الدهون المراد خسارتها (كغ)">
+              <input type="number" id="customWeeks" class="input" placeholder="Duration (weeks)" min="1" step="1" data-en-placeholder="Duration (weeks)" data-ar-placeholder="المدة (أسابيع)">
             </div>
             <div class="danger-warning" id="dangerWarn">
-              <div><strong>Caution:</strong> The deficit produces calorie targets below the safe minimum (1000 kcal). Either extend your timeline or reduce your fat-loss target. Severe deficits sabotage hormones, training quality, and lean mass retention.</div>
+              <div data-en-html="&lt;strong&gt;Caution:&lt;/strong&gt; The deficit produces calorie targets below the safe minimum (1000 kcal). Either extend your timeline or reduce your fat-loss target. Severe deficits sabotage hormones, training quality, and lean mass retention." data-ar-html="&lt;strong&gt;تحذير:&lt;/strong&gt; العجز ينتج سعرات أقل من الحد الآمن (1000 سعرة). إما مدّد الجدول الزمني أو قلل من هدف خسارة الدهون. العجز الشديد يدمر الهرمونات، جودة التمرين، والحفاظ على الكتلة العضلية."><strong>Caution:</strong> The deficit produces calorie targets below the safe minimum (1000 kcal). Either extend your timeline or reduce your fat-loss target. Severe deficits sabotage hormones, training quality, and lean mass retention.</div>
             </div>
           </div>
         </div>
@@ -2646,62 +3123,62 @@ header.scrolled {
 
     <div class="macro-engine reveal">
       <div class="section-head" style="margin-bottom: 32px; text-align: left;">
-        <span class="eyebrow">Step 3 · Macro Distribution</span>
-        <h2 class="section-title" style="font-size: clamp(24px, 3vw, 32px);">Tune Your Macros</h2>
-        <p class="section-subtitle">Move the sliders. Numbers update in real time. Carbs auto-balance from remaining calories.</p>
+        <span class="eyebrow" data-en="Step 3 · Macro Distribution" data-ar="الخطوة 3 · توزيع الماكروز">Step 3 · Macro Distribution</span>
+        <h2 class="section-title" style="font-size: clamp(24px, 3vw, 32px);" data-en="Tune Your Macros" data-ar="ضبط الماكروز">Tune Your Macros</h2>
+        <p class="section-subtitle" data-en="Move the sliders. Numbers update in real time. Carbs auto-balance from remaining calories." data-ar="حرّك الأشرطة. الأرقام تتحدث فوراً. الكربوهيدرات تُحسب تلقائياً من السعرات المتبقية.">Move the sliders. Numbers update in real time. Carbs auto-balance from remaining calories.</p>
       </div>
 
       <div class="macro-summary">
         <div class="macro-summary-item calories">
-          <div class="label">Daily Calories</div>
+          <div class="label" data-en="Daily Calories" data-ar="السعرات اليومية">Daily Calories</div>
           <div class="value" id="finalCal">—<small> kcal</small></div>
         </div>
         <div class="macro-summary-item">
-          <div class="label">Protein</div>
+          <div class="label" data-en="Protein" data-ar="بروتين">Protein</div>
           <div class="value" id="finalProtein">—<small> g</small></div>
         </div>
         <div class="macro-summary-item">
-          <div class="label">Fats</div>
+          <div class="label" data-en="Fats" data-ar="دهون">Fats</div>
           <div class="value" id="finalFats">—<small> g</small></div>
         </div>
         <div class="macro-summary-item">
-          <div class="label">Carbs</div>
+          <div class="label" data-en="Carbs" data-ar="كاربوهيدرات">Carbs</div>
           <div class="value" id="finalCarbs">—<small> g</small></div>
         </div>
       </div>
 
       <div class="slider-block">
         <div class="slider-header">
-          <div class="slider-title"><span class="slider-dot protein"></span> Protein</div>
+          <div class="slider-title"><span class="slider-dot protein"></span> <span data-en="Protein" data-ar="البروتين">Protein</span></div>
           <div class="slider-value"><strong id="proteinVal">1.8</strong> g/kg · <span id="proteinG">—</span> g</div>
         </div>
         <input type="range" min="1.6" max="2.2" step="0.1" value="1.8" class="slider-range" id="proteinSlider" data-track="protein">
-        <p class="slider-explainer">
+        <p class="slider-explainer" data-en-html="The 1.6–2.2 g/kg range covers what research consistently shows as optimal for muscle protein synthesis (MPS) and recovery in trained lifters (Morton et al. meta-analysis). Higher intakes don't hurt but offer diminishing returns. &lt;strong&gt;4 kcal per gram.&lt;/strong&gt;" data-ar-html="نطاق 1.6-2.2 غ/كغ هو ما تشير إليه الأبحاث باستمرار كمستوى أمثل لبناء البروتين العضلي (MPS) والاستشفاء عند المتدربين المدربين (تحليل Morton et al.). الكميات الأعلى لا تضر لكن فائدتها تتناقص. &lt;strong&gt;4 سعرات لكل غرام.&lt;/strong&gt;">
           The 1.6–2.2 g/kg range covers what research consistently shows as optimal for muscle protein synthesis (MPS) and recovery in trained lifters (Morton et al. meta-analysis). Higher intakes don't hurt but offer diminishing returns. <strong>4 kcal per gram.</strong>
         </p>
       </div>
 
       <div class="slider-block">
         <div class="slider-header">
-          <div class="slider-title"><span class="slider-dot fats"></span> Fats</div>
+          <div class="slider-title"><span class="slider-dot fats"></span> <span data-en="Fats" data-ar="الدهون">Fats</span></div>
           <div class="slider-value"><strong id="fatsVal">25</strong>% of cals · <span id="fatsG">—</span> g</div>
         </div>
         <input type="range" min="20" max="35" step="1" value="25" class="slider-range" id="fatsSlider" data-track="fats">
-        <p class="slider-explainer">
+        <p class="slider-explainer" data-en-html="Fats are essential for hormone production, especially testosterone. Don't go below 20% — endocrine function takes a hit. Above 35% leaves too few carbs for training intensity. &lt;strong&gt;9 kcal per gram.&lt;/strong&gt;" data-ar-html="الدهون أساسية لإنتاج الهرمونات، خصوصاً التستوستيرون. لا تنزل تحت 20% — وظيفة الغدد الصماء تتأثر. فوق 35% تترك القليل من الكربوهيدرات لشدة التمرين. &lt;strong&gt;9 سعرات لكل غرام.&lt;/strong&gt;">
           Fats are essential for hormone production, especially testosterone. Don't go below 20% — endocrine function takes a hit. Above 35% leaves too few carbs for training intensity. <strong>9 kcal per gram.</strong>
         </p>
       </div>
 
       <div class="slider-block" style="margin-bottom: 0;">
         <div class="slider-header">
-          <div class="slider-title"><span class="slider-dot carbs"></span> Carbohydrates</div>
-          <div class="slider-value">Auto-calculated</div>
+          <div class="slider-title"><span class="slider-dot carbs"></span> <span data-en="Carbohydrates" data-ar="الكربوهيدرات">Carbohydrates</span></div>
+          <div class="slider-value" data-en="Auto-calculated" data-ar="محسوبة تلقائياً">Auto-calculated</div>
         </div>
         <div class="carbs-auto">
-          <div class="label">Remaining Calories ÷ 4</div>
+          <div class="label" data-en="Remaining Calories ÷ 4" data-ar="السعرات المتبقية ÷ 4">Remaining Calories ÷ 4</div>
           <div class="value" id="carbsAutoVal">— g</div>
         </div>
-        <p class="slider-explainer">
+        <p class="slider-explainer" data-en-html="Whatever's left after protein and fats becomes carbs. Carbs are your primary training fuel — restoring muscle glycogen and powering high-intensity sets. Cutting them too low compromises performance and recovery. &lt;strong&gt;4 kcal per gram.&lt;/strong&gt;" data-ar-html="ما يتبقى بعد البروتين والدهون يصبح كربوهيدرات. الكربوهيدرات هي وقودك الأساسي للتمرين — تستعيد الجلايكوجين العضلي وتدعم المجاميع عالية الشدة. تقليلها كثيراً يضر بالأداء والاستشفاء. &lt;strong&gt;4 سعرات لكل غرام.&lt;/strong&gt;">
           Whatever's left after protein and fats becomes carbs. Carbs are your primary training fuel — restoring muscle glycogen and powering high-intensity sets. Cutting them too low compromises performance and recovery. <strong>4 kcal per gram.</strong>
         </p>
       </div>
@@ -2712,9 +3189,9 @@ header.scrolled {
         <div class="carbs" style="width: 45%"></div>
       </div>
       <div class="macro-bar-legend">
-        <span><i style="background:#ef4444"></i> Protein <span id="legProt">30%</span></span>
-        <span><i style="background:#f59e0b"></i> Fats <span id="legFat">25%</span></span>
-        <span><i style="background:#3b82f6"></i> Carbs <span id="legCarb">45%</span></span>
+        <span><i style="background:#ef4444"></i> <span data-en="Protein" data-ar="بروتين">Protein</span> <span id="legProt">30%</span></span>
+        <span><i style="background:#f59e0b"></i> <span data-en="Fats" data-ar="دهون">Fats</span> <span id="legFat">25%</span></span>
+        <span><i style="background:#3b82f6"></i> <span data-en="Carbs" data-ar="كاربوهيدرات">Carbs</span> <span id="legCarb">45%</span></span>
       </div>
     </div>
   </div>
@@ -2726,24 +3203,24 @@ header.scrolled {
 <section id="card">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Step 4 · Share It</span>
-      <h2 class="section-title">Generate Your Macro Card</h2>
-      <p class="section-subtitle" style="margin: 0 auto;">Save your numbers as a clean, shareable card — perfect for Instagram stories, WhatsApp, or your private records.</p>
+      <span class="eyebrow" data-en="Step 4 · Share It" data-ar="الخطوة 4 · شاركها">Step 4 · Share It</span>
+      <h2 class="section-title" data-en="Generate Your Macro Card" data-ar="ولّد بطاقة الماكروز">Generate Your Macro Card</h2>
+      <p class="section-subtitle" style="margin: 0 auto;" data-en="Save your numbers as a clean, shareable card — perfect for Instagram stories, WhatsApp, or your private records." data-ar="احفظ أرقامك كبطاقة أنيقة قابلة للمشاركة — مثالية لستوريات إنستجرام، واتساب، أو سجلاتك الخاصة.">Save your numbers as a clean, shareable card — perfect for Instagram stories, WhatsApp, or your private records.</p>
     </div>
 
     <div class="card-gen-wrap">
       <div class="card-gen-info reveal">
-        <h3>Your numbers, designed.</h3>
-        <p>Every card includes your daily calories, full macro split, and your selected phase — branded for the Athlead community. Click below and we'll generate a high-resolution PNG ready to download.</p>
-        <p style="font-size: 13px; color: var(--text-3);">All your inputs are saved locally in your browser, so the card is ready every time you come back.</p>
+        <h3 data-en="Your numbers, designed." data-ar="أرقامك، مصمَّمة.">Your numbers, designed.</h3>
+        <p data-en="Every card includes your daily calories, full macro split, and your selected phase — branded for the Athlead community. Click below and we'll generate a high-resolution PNG ready to download." data-ar="كل بطاقة تحتوي على سعراتك اليومية، توزيع الماكروز الكامل، والمرحلة المختارة — بهوية مجتمع Athlead. اضغط الزر بالأسفل وسنولّد لك صورة PNG عالية الدقة جاهزة للتحميل.">Every card includes your daily calories, full macro split, and your selected phase — branded for the Athlead community. Click below and we'll generate a high-resolution PNG ready to download.</p>
+        <p style="font-size: 13px; color: var(--text-3);" data-en="All your inputs are saved locally in your browser, so the card is ready every time you come back." data-ar="كل بياناتك محفوظة محلياً في متصفحك، فالبطاقة جاهزة في كل مرة ترجع فيها.">All your inputs are saved locally in your browser, so the card is ready every time you come back.</p>
         <div class="card-actions">
           <button class="btn btn-primary btn-lg" id="generateCardBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-            Download as PNG
+            <span data-en="Download as PNG" data-ar="تحميل كصورة PNG">Download as PNG</span>
           </button>
           <button class="btn btn-ghost btn-lg" id="exportDataBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-            Export JSON
+            <span data-en="Export JSON" data-ar="تصدير JSON">Export JSON</span>
           </button>
         </div>
       </div>
@@ -2763,6 +3240,8 @@ header.scrolled {
             <div class="share-card-cal" id="cardCal">—<small> kcal</small></div>
             <div class="share-card-plan" id="cardPlan">— phase —</div>
           </div>
+
+          <div class="share-card-divider"><span>Macros</span></div>
 
           <div class="share-card-macros">
             <div class="share-macro protein">
@@ -2802,28 +3281,28 @@ header.scrolled {
           <span class="logo-mark"></span>
           <span>Athlead <span class="logo-text-faint">/ by Nabeel</span></span>
         </a>
-        <p>A science-based community for lifters who care about biomechanics, evidence-based programming, and intelligent nutrition.</p>
+        <p data-en="A science-based community for lifters who care about biomechanics, evidence-based programming, and intelligent nutrition." data-ar="مجتمع مبني على العلم للمتدربين الذين يهتمون بالميكانيكا الحيوية، البرمجة التدريبية المبنية على الأدلة، والتغذية الذكية.">A science-based community for lifters who care about biomechanics, evidence-based programming, and intelligent nutrition.</p>
       </div>
       <div class="footer-col">
-        <h5>Navigate</h5>
+        <h5 data-en="Navigate" data-ar="التنقل">Navigate</h5>
         <ul>
-          <li><a href="#plans">Programs</a></li>
-          <li><a href="#explorer">Movement Library</a></li>
-          <li><a href="#nutrition">Nutrition</a></li>
-          <li><a href="#card">Macro Card</a></li>
+          <li><a href="#plans" data-en="Programs" data-ar="البرامج">Programs</a></li>
+          <li><a href="#explorer" data-en="Movement Library" data-ar="مكتبة الحركات">Movement Library</a></li>
+          <li><a href="#nutrition" data-en="Nutrition" data-ar="التغذية">Nutrition</a></li>
+          <li><a href="#card" data-en="Macro Card" data-ar="بطاقة الماكروز">Macro Card</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Community</h5>
+        <h5 data-en="Community" data-ar="المجتمع">Community</h5>
         <ul>
-          <li><a href="#" onclick="openDiscordModal(); return false;">Discord Server</a></li>
-          <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#" onclick="openDiscordModal(); return false;" data-en="Discord Server" data-ar="سيرفر ديسكورد">Discord Server</a></li>
+          <li><a href="https://www.instagram.com/nabeel_tawabinii/" target="_blank" rel="noopener" data-en="Instagram" data-ar="إنستجرام">Instagram</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Athlead by Nabeel Tawabini</span>
-      <span>Built for lifters · Science first</span>
+      <span data-en="Built for lifters · Science first" data-ar="مبني للمتدربين · العلم أولاً">Built for lifters · Science first</span>
     </div>
   </div>
 </footer>
@@ -2834,26 +3313,26 @@ header.scrolled {
 <div class="modal-overlay" id="discordModal">
   <div class="modal">
     <button class="modal-close" onclick="closeDiscordModal()" aria-label="Close">×</button>
-    <span class="eyebrow" style="margin-bottom: 12px;">Before you join</span>
-    <h3>Community Guidelines</h3>
-    <p class="modal-sub">Quick read — under 30 seconds.</p>
+    <span class="eyebrow" style="margin-bottom: 12px;" data-en="Before you join" data-ar="قبل ما تنضم">Before you join</span>
+    <h3 data-en="Community Guidelines" data-ar="إرشادات المجتمع">Community Guidelines</h3>
+    <p class="modal-sub" data-en="Quick read — under 30 seconds." data-ar="قراءة سريعة — أقل من 30 ثانية.">Quick read — under 30 seconds.</p>
 
     <ul>
-      <li>This is a space for <strong>science-based discussion</strong> — biomechanics, programming, research, nutrition.</li>
-      <li>Share your <strong>progress, lifts, and form checks</strong>. Constructive feedback is welcomed.</li>
-      <li>Ask thoughtful questions. We're happy to help reason through training logic together.</li>
-      <li class="no">This is <strong>not a free 1-on-1 personal training service</strong>. Don't DM expecting custom programs or daily check-ins.</li>
-      <li class="no">No spam, drama, low-effort questions, or asking what to eat for dinner.</li>
+      <li data-en-html="This is a space for &lt;strong&gt;science-based discussion&lt;/strong&gt; — biomechanics, programming, research, nutrition." data-ar-html="هذا مكان للنقاش &lt;strong&gt;المبني على العلم&lt;/strong&gt; — الميكانيكا الحيوية، البرمجة، الأبحاث، التغذية.">This is a space for <strong>science-based discussion</strong> — biomechanics, programming, research, nutrition.</li>
+      <li data-en-html="Share your &lt;strong&gt;progress, lifts, and form checks&lt;/strong&gt;. Constructive feedback is welcomed." data-ar-html="شارك &lt;strong&gt;تقدمك، رفعاتك، وتقييم الأداء الحركي&lt;/strong&gt;. نرحب بالتعليقات البنّاءة.">Share your <strong>progress, lifts, and form checks</strong>. Constructive feedback is welcomed.</li>
+      <li data-en="Ask thoughtful questions. We're happy to help reason through training logic together." data-ar="اسأل أسئلة مدروسة. يسعدنا أن نساعدك في التفكير بمنطق التدريب معاً.">Ask thoughtful questions. We're happy to help reason through training logic together.</li>
+      <li class="no" data-en-html="This is &lt;strong&gt;not a free 1-on-1 personal training service&lt;/strong&gt;. Don't DM expecting custom programs or daily check-ins." data-ar-html="هذا &lt;strong&gt;ليس خدمة تدريب شخصي مجانية&lt;/strong&gt;. لا ترسل DM متوقعاً برامج مخصصة أو متابعات يومية.">This is <strong>not a free 1-on-1 personal training service</strong>. Don't DM expecting custom programs or daily check-ins.</li>
+      <li class="no" data-en="No spam, drama, low-effort questions, or asking what to eat for dinner." data-ar="ممنوع السبام، الدراما، الأسئلة قليلة الجهد، أو أسئلة 'شو آكل العشا'.">No spam, drama, low-effort questions, or asking what to eat for dinner.</li>
     </ul>
 
-    <p style="font-size: 14px; color: var(--text-2); line-height: 1.65;">
+    <p style="font-size: 14px; color: var(--text-2); line-height: 1.65;" data-en-html="By joining, you're agreeing to keep the standard high. Click &lt;strong&gt;Agree &amp; Join&lt;/strong&gt; to be redirected to the server." data-ar-html="بانضمامك، أنت توافق على الحفاظ على المعايير العالية. اضغط &lt;strong&gt;موافق وانضم&lt;/strong&gt; لتحويلك للسيرفر.">
       By joining, you're agreeing to keep the standard high. Click <strong>Agree & Join</strong> to be redirected to the server.
     </p>
 
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeDiscordModal()">Cancel</button>
+      <button class="btn btn-ghost" onclick="closeDiscordModal()" data-en="Cancel" data-ar="إلغاء">Cancel</button>
       <button class="btn btn-primary" onclick="joinDiscord()">
-        Agree & Join Server
+        <span data-en="Agree & Join Server" data-ar="موافق وانضم للسيرفر">Agree & Join Server</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </div>
@@ -2926,6 +3405,48 @@ let state = {
 };
 
 const $ = (id) => document.getElementById(id);
+
+/* ============================================================
+   LANGUAGE TOGGLE (English / Arabic)
+============================================================ */
+const LANG_KEY = 'athlead_lang';
+
+function setLanguage(lang) {
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.body.classList.toggle('lang-ar', lang === 'ar');
+  document.body.classList.toggle('lang-en', lang === 'en');
+
+  // Translate all elements with data-en/data-ar (text content)
+  document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+    const text = el.dataset[lang];
+    if (text !== undefined) el.textContent = text;
+  });
+
+  // Translate all elements with data-en-html/data-ar-html (HTML content)
+  document.querySelectorAll('[data-en-html][data-ar-html]').forEach(el => {
+    const html = el.dataset[lang + 'Html'];
+    if (html !== undefined) el.innerHTML = html;
+  });
+
+  // Translate placeholders
+  document.querySelectorAll('[data-en-placeholder][data-ar-placeholder]').forEach(el => {
+    const ph = el.dataset[lang + 'Placeholder'];
+    if (ph !== undefined) el.placeholder = ph;
+  });
+
+  // Update toggle button label (shows the OTHER language)
+  const langCurrent = document.getElementById('langCurrent');
+  if (langCurrent) langCurrent.textContent = lang === 'en' ? 'AR' : 'EN';
+
+  try { localStorage.setItem(LANG_KEY, lang); } catch(e) {}
+}
+
+const langToggle = document.getElementById('langToggle');
+langToggle.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('lang') || 'en';
+  setLanguage(current === 'en' ? 'ar' : 'en');
+});
 
 /* ============================================================
    LOCAL STORAGE
@@ -3663,10 +4184,13 @@ $('generateCardBtn').addEventListener('click', async () => {
 
   try {
     const canvas = await html2canvas(card, {
-      backgroundColor: null,
+      backgroundColor: '#0c0c0f',
       scale: 3,
       logging: false,
-      useCORS: true
+      useCORS: true,
+      allowTaint: true,
+      imageTimeout: 0,
+      letterRendering: true
     });
     const link = document.createElement('a');
     link.download = `athlead-macros-${Date.now()}.png`;
@@ -3755,6 +4279,12 @@ if (state.cutOption === 'custom') {
 }
 
 recalcAll();
+
+/* ============================================================
+   APPLY SAVED LANGUAGE ON LOAD
+============================================================ */
+const savedLang = localStorage.getItem(LANG_KEY) || 'en';
+setLanguage(savedLang);
 </script>
 </body>
 </html>
